@@ -8,8 +8,20 @@
     <script src="https://aframe.io/releases/1.7.1/aframe.min.js"></script>
     <script src="https://cdn.jsdelivr.net/gh/donmccurdy/aframe-extras@v7.0.0/dist/aframe-extras.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+    <link rel="stylesheet" href="./css/main.css">
 </head>
 <body>
+    <a class="back-button" href="./index.html">Terug</a>
+    <div id="game-ui">
+        <h2>Schaar, Steen, Papier</h2>
+        <div>
+            <button onclick="playGame('scissors')">✂️ Schaar</button>
+            <button onclick="playGame('rock')">🪨 Steen</button>
+            <button onclick="playGame('paper')">📄 Papier</button>
+        </div>
+        <div id="result"></div>
+    </div>
+
     <a-scene
         mindar-image="imageTargetSrc: ./assets/targets.mind; maxTrack: 3;"
         color-space="sRGB"
@@ -21,18 +33,38 @@
 
     <a-assets></a-assets>
 
-    <a-entity mindar-image-target="targetIndex: 0">
-        <a-box position="0 0 0" material="color: red;"></a-box>
+    <a-entity mindar-image-target="targetIndex: 0" id="model-scissors" visible="false">
+        <a-entity
+            gltf-model="./assets/scissors.glb"
+            position="0 0 0"
+            rotation="0 -45 100"
+            scale="0.003 0.003 0.003"
+            animation="property: rotation; to: 0 360 0; loop: true; dur: 6000; easing: linear"
+        ></a-entity>
     </a-entity>
-    <a-entity mindar-image-target="targetIndex: 1">
-        <a-box position="0 0 0" material="color: blue;"></a-box>
+    <a-entity mindar-image-target="targetIndex: 1" id="model-rock" visible="false">
+        <a-entity
+            gltf-model="./assets/rock.glb"
+            position="0 0 0"
+            rotation="0 0 0"
+            scale="0.08 0.08 0.08"
+            animation="property: rotation; to: 0 360 0; loop: true; dur: 6000; easing: linear"
+        ></a-entity>
     </a-entity>
-    <a-entity mindar-image-target="targetIndex: 2">
-        <a-box position="0 0 0" material="color: green;"></a-box>
+    <a-entity mindar-image-target="targetIndex: 2" id="model-paper" visible="false">
+        <a-entity
+            gltf-model="./assets/paper.glb"
+            position="0 0 0"
+            rotation="0 0 0"
+            scale="0.3 0.3 0.3"
+            animation="property: rotation; to: 0 360 0; loop: true; dur: 6000; easing: linear"
+        ></a-entity>
     </a-entity>
 
 <a-camera position="0 0 0" look-controls="enabled: false;"></a-camera>
 
    </a-scene>
+
+    <script src="./scripts/image.js"></script>
 </body>
 </html>
